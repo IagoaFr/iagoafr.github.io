@@ -114,6 +114,14 @@ h2.title{font-family:var(--serif);font-weight:800;letter-spacing:-.02em;font-siz
 /* Projetos */
 .projetos{padding:80px 0;background:#fff}
 
+.psub{font-size:1.15rem;margin:34px 0 4px;display:flex;align-items:center;gap:10px}
+.psub::before{content:"";width:28px;height:4px;border-radius:4px;background:var(--grad)}
+.pnote{color:#5b6573;font-size:.9rem;margin:0 0 18px}
+@media(min-width:901px){.pc.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-self:stretch}.pc.wide .thumb{height:100%;min-height:260px}}
+.pc.soon{border:2px dashed #c7d2e3;box-shadow:none;background:transparent}
+.soonbox{background:linear-gradient(135deg,#0f1b2d,#1e2a5a);display:flex;align-items:center;justify-content:center;min-height:190px}
+.soonicons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.soonicons span{color:#e6f6fb;border:1px solid rgba(34,211,238,.5);padding:8px 14px;border-radius:10px;font-weight:700;font-size:.85rem}
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
 .pc{background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:0 4px 20px rgba(15,27,45,.06);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
 .pc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,27,45,.14)}
@@ -417,24 +425,12 @@ footer a{text-decoration:none}
 <section class="projetos" id="projetos">
   <div class="wrap">
     <h2 class="title">Meus Projetos</h2>
-    <p class="subtitle">Painéis, apps e governança</p>
+    <p class="subtitle">Entregas reais e projetos abertos</p>
+    <h3 class="psub">Projetos corporativos</h3>
+    <p class="pnote">Entregas reais na TCS para a Vale. Os dados dos clientes são confidenciais: aqui mostro a arquitetura, o processo e o impacto.</p>
     <div class="pgrid">
       <article class="pc rv">
-        <div class="thumb" style="background-image:url(img/dashboard-vendas.jpg)"><span class="tag">POWER BI · PÚBLICO</span></div>
-        <div class="body">
-          <h3>Vendas e devoluções de um varejo global</h3>
-          <div class="impact">Entrega: 3 recomendações de ação tiradas dos dados</div>
-          <p>Faturamento de US$ 5,98 mi em 2021 (+174%), com 61% vindo da América do Norte. As devoluções custam 2,84% do faturamento, e a marca Vaio tem quase 4 vezes a taxa média.</p>
-          <div class="stack">DAX · Power Query · Modelo estrela · Inteligência de tempo</div>
-          <div class="acts">
-            <button class="btn" data-open="m-pbi">Ver relatório</button>
-            <a class="btn-out dark" href="https://github.com/IagoaFr/dashboard-vendas-powerbi" target="_blank" rel="noopener">Estudo no GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="pc rv">
-        <div class="thumb flow"><span class="tag">EM ANDAMENTO · VALE</span>
+        <div class="thumb flow"><span class="tag">CORPORATIVO · EM ANDAMENTO</span>
           <div class="gflow"><span>Excel no SharePoint<small>dados</small></span><em>→</em><span>Power Query · DAX<small>modelo</small></span><em>→</em><span>Power BI Service<small>entrega</small></span><span class="pa">Power Apps<small>coleta · em evolução</small></span><em class="up">↑</em></div>
         </div>
         <div class="body">
@@ -447,7 +443,7 @@ footer a{text-decoration:none}
       </article>
 
       <article class="pc rv">
-        <div class="thumb flow"><span class="tag">POWER BI · VALE</span>
+        <div class="thumb flow"><span class="tag">CORPORATIVO · VALE</span>
           <span>ServiceNow<small>export no SharePoint</small></span><em>+</em><span>SQL Server<small>view</small></span><em>→</em><span>Power BI<small>atualiza sozinho</small></span>
         </div>
         <div class="body">
@@ -459,20 +455,48 @@ footer a{text-decoration:none}
         </div>
       </article>
 
-      <article class="pc rv">
-        <div class="thumb flow"><span class="tag">ARQUITETURA · VALE</span>
+      <article class="pc rv wide">
+        <div class="thumb flow"><span class="tag">CORPORATIVO · ARQUITETURA</span>
           <span>TAC<small>visão</small></span><em>→</em><span>HLD<small>componentes</small></span><em>→</em><span>LLD<small>detalhe</small></span><em>→</em><span>POC<small>validação</small></span>
         </div>
         <div class="body">
           <h3>Padronização técnica entre negócio, infra e desenvolvimento</h3>
           <div class="impact">Entrega: documentação padronizada (TAC, HLD, LLD, POC)</div>
-          <p>Como Arquiteto de Soluções, passei pelo rodízio de 4 áreas do trainee e evoluí em Infraestrutura, com documentação técnica e factsheets no LeanIX. Hoje aplico a mesma disciplina nos dados.</p>
+          <p>Como Arquiteto de Soluções, fui o primeiro participante do programa Descobrindo Talentos, com rodízio pelas 4 áreas de arquitetura, e evoluí em Infraestrutura, com documentação técnica e factsheets no LeanIX. Hoje aplico a mesma disciplina nos dados.</p>
           <div class="stack">LeanIX · Requisitos · Padronização</div>
           <div class="acts"><button class="btn" data-open="m-arq">Ver mais</button></div>
         </div>
       </article>
     </div>
-    <p class="note">Os dados dos clientes são confidenciais: nos projetos corporativos mostro a arquitetura, não os números.</p>
+
+    <h3 class="psub">Projetos públicos e estudos</h3>
+    <p class="pnote">Cases abertos, com modelo, consultas e análises completas para você explorar.</p>
+    <div class="pgrid">
+      <article class="pc rv">
+        <div class="thumb" style="background-image:url(img/dashboard-vendas.jpg)"><span class="tag">PÚBLICO · POWER BI</span></div>
+        <div class="body">
+          <h3>Vendas e devoluções de um varejo global</h3>
+          <div class="impact">Entrega: 3 recomendações de ação tiradas dos dados</div>
+          <p>Faturamento de US$ 5,98 mi em 2021 (+174%), com 61% vindo da América do Norte. As devoluções custam 2,84% do faturamento, e a marca Vaio tem quase 4 vezes a taxa média.</p>
+          <div class="stack">DAX · Power Query · Modelo estrela · Inteligência de tempo</div>
+          <div class="acts">
+            <button class="btn" data-open="m-pbi">Ver relatório</button>
+            <a class="btn-out dark" href="https://github.com/IagoaFr/dashboard-vendas-powerbi" target="_blank" rel="noopener">Estudo no GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc rv soon">
+        <div class="thumb soonbox"><span class="tag">EM BREVE</span>
+          <div class="soonicons"><span>SQL</span><span>Python</span><span>Power BI</span></div>
+        </div>
+        <div class="body">
+          <h3>Próximos projetos públicos</h3>
+          <p>Novos estudos com SQL Server, Python e Power BI, com código e modelo abertos no GitHub.</p>
+          <div class="acts"><a class="btn-out dark" href="https://github.com/IagoaFr" target="_blank" rel="noopener">Ver GitHub ↗</a></div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
