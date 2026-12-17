@@ -568,7 +568,8 @@ document.getElementById('form').onsubmit=async e=>{
   try{
     const r=await fetch('https://formsubmit.co/ajax/iago_tony@hotmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({Nome:f.nome.value,email:f.email.value,Telefone:f.tel.value||'-',Mensagem:f.msg.value,_subject:'Contato pelo portfólio: '+f.nome.value,_template:'table',_captcha:'false'})});
-    if(!r.ok) throw 0;
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok || String(j.success)!=='true') throw 0;
     st.className='fstatus ok'; st.textContent='Mensagem enviada! Vou responder no seu e-mail em breve.'; f.reset();
   }catch(_){
     st.className='fstatus err'; st.innerHTML='Não consegui enviar agora. Escreva para <a href="mailto:iago_tony@hotmail.com">iago_tony@hotmail.com</a>.';
