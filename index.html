@@ -27,7 +27,9 @@
   nav{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
   .logo{font-weight:800;letter-spacing:-.02em}
-  .logo span{color:var(--acc)}
+  .logo{font-size:1.05rem}
+  .logo .role{color:var(--acc);font-weight:600}
+  @media(max-width:520px){.logo .role{display:none}}
   nav ul{display:flex;gap:22px;list-style:none;font-size:.92rem;color:var(--mut)}
   nav ul a:hover{color:var(--txt)}
   @media(max-width:900px){nav ul{display:none}}
@@ -182,7 +184,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#">iago<span>.</span>dados</a>
+    <a class="logo" href="#">Iago França <span class="role">· Analista de Dados / BI</span></a>
     <ul>
       <li><a href="#resumo">Resumo</a></li>
       <li><a href="#projetos">Projetos</a></li>
