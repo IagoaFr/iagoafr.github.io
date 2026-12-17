@@ -236,12 +236,7 @@ footer a{text-decoration:none}
 <header class="topbar">
   <div class="wrap">
     <a class="logo" href="#inicio">Iago França <small>· Analista de Dados / BI</small></a>
-    <nav>
-      <a href="#projetos">Projetos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#habilidades">Habilidades</a>
-      <a href="#contato">Contato</a>
-    </nav>
+    <nav><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#habilidades">Habilidades</a><a href="#contato">Contato</a></nav>
     <a class="btn-out" href="Iago-Franca-Curriculo.pdf" download>Faça download do meu currículo</a>
   </div>
 </header>
@@ -272,89 +267,6 @@ footer a{text-decoration:none}
   </aside>
 </section>
 
-<section class="projetos" id="projetos">
-  <div class="wrap">
-    <h2 class="title">Meus Projetos</h2>
-    <p class="subtitle">Entregas reais e projetos abertos</p>
-    <h3 class="psub">Projetos corporativos</h3>
-    <p class="pnote">Entregas reais na TCS para a Vale. Os dados dos clientes são confidenciais: aqui mostro a arquitetura, o processo e o impacto.</p>
-    <div class="pgrid">
-      <article class="pc rv">
-        <div class="thumb flow"><span class="tag">CORPORATIVO · EM ANDAMENTO</span>
-          <div class="gflow"><span>Excel no SharePoint<small>dados</small></span><em>→</em><span>Power Query · DAX<small>modelo</small></span><em>→</em><span>Power BI Service<small>entrega</small></span><span class="pa">Power Apps<small>coleta · em evolução</small></span><em class="up">↑</em></div>
-        </div>
-        <div class="body">
-          <h3>Gestão de projeto sem controle → dashboard no ar em 2 meses</h3>
-          <div class="impact">Entrega: dashboard em uso, atualizado sozinho, em 2 meses</div>
-          <p>O projeto GMO não tinha nenhum controle estruturado. Criei do zero o Dashboard 360 e o painel de gestão contratual: protótipo com dados fictícios validado com a gestão e depois os dados reais, atualizando sozinhos a partir do SharePoint. O app em Power Apps segue em evolução.</p>
-          <div class="stack">Power Query · DAX · SharePoint · Power BI Service · Power Apps</div>
-          <div class="acts"><button class="btn" data-open="m-gmo">Ver mais</button></div>
-        </div>
-      </article>
-
-      <article class="pc rv">
-        <div class="thumb flow"><span class="tag">CORPORATIVO · VALE</span>
-          <span>ServiceNow<small>export no SharePoint</small></span><em>+</em><span>SQL Server<small>view</small></span><em>→</em><span>Power BI<small>atualiza sozinho</small></span>
-        </div>
-        <div class="body">
-          <h3>Gestão das salas de videoconferência, sempre atualizada</h3>
-          <div class="impact">Entrega: página de chamados criada do zero e fim da montagem manual</div>
-          <p>Na Equipe Workplace, mantive o relatório executivo das salas de videoconferência da Vale, atendendo Vale e HP. Criei do zero a página de chamados em andamento e automatizei a atualização com SharePoint e uma view no SQL Server.</p>
-          <div class="stack">Power BI · SharePoint · SQL Server · ServiceNow</div>
-          <div class="acts"><button class="btn" data-open="m-auto">Ver mais</button></div>
-        </div>
-      </article>
-
-      <article class="pc rv wide">
-        <div class="thumb flow"><span class="tag">CORPORATIVO · ARQUITETURA</span>
-          <span>TAC<small>visão</small></span><em>→</em><span>HLD<small>componentes</small></span><em>→</em><span>LLD<small>detalhe</small></span><em>→</em><span>POC<small>validação</small></span>
-        </div>
-        <div class="body">
-          <h3>Padronização técnica entre negócio, infra e desenvolvimento</h3>
-          <div class="impact">Entrega: documentação padronizada (TAC, HLD, LLD, POC)</div>
-          <p>Como Arquiteto de Soluções, fui o primeiro participante do programa Descobrindo Talentos, com rodízio pelas 4 áreas de arquitetura, e evoluí em Infraestrutura, com documentação técnica e factsheets no LeanIX. Hoje aplico a mesma disciplina nos dados.</p>
-          <div class="stack">LeanIX · Requisitos · Padronização</div>
-          <div class="acts"><button class="btn" data-open="m-arq">Ver mais</button></div>
-        </div>
-      </article>
-    </div>
-
-    <h3 class="psub">Projetos públicos e estudos</h3>
-    <p class="pnote">Cases abertos, com modelo, consultas e análises completas para você explorar.</p>
-    <div class="pgrid">
-      <article class="pc rv">
-        <div class="thumb" style="background-image:url(img/dashboard-vendas.jpg)"><span class="tag">PÚBLICO · POWER BI</span></div>
-        <div class="body">
-          <h3>Vendas e devoluções de um varejo global</h3>
-          <div class="impact">Entrega: 3 recomendações de ação tiradas dos dados</div>
-          <p>Faturamento de US$ 5,98 mi em 2021 (+174%), com 61% vindo da América do Norte. As devoluções custam 2,84% do faturamento, e a marca Vaio tem quase 4 vezes a taxa média.</p>
-          <div class="stack">DAX · Power Query · Modelo estrela · Inteligência de tempo</div>
-          <div class="acts">
-            <button class="btn" data-open="m-pbi">Ver relatório</button>
-            <a class="btn-out dark" href="https://github.com/IagoaFr/dashboard-vendas-powerbi" target="_blank" rel="noopener">Estudo no GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="pc rv">
-        <div class="thumb cthumb"><span class="tag">PÚBLICO · SQL SERVER + POWER BI</span>
-          <div class="ckpis"><div><small>Faturamento</small><b>R$ 24 bi</b></div><div><small>Margem</small><b>56,8%</b></div><div><small>Devolução</small><b>0,93%</b></div><div><small>Lojas</small><b>306</b></div></div>
-          <div class="cbars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:68%"></i><i style="height:92%"></i><i style="height:74%"></i><i style="height:60%"></i></div>
-        </div>
-        <div class="body">
-          <h3>Vendas Contoso: do SQL Server ao Power BI</h3>
-          <div class="impact">Entrega: relatório em R$ com base de lojas corrigida</div>
-          <p>Escrevi as views no SQL Server, montei o modelo estrela e converti os valores de US$ para R$ pela cotação PTAX de cada mês. Achei vendas sem loja (US$ 273 mi) causadas por um filtro de lojas ativas e corrigi a dimensão.</p>
-          <div class="stack">SQL Server · Views · DAX · Modelo estrela · Azure Maps</div>
-          <div class="acts">
-            <button class="btn" data-open="m-contoso">Ver relatório</button>
-            <a class="btn-out dark" href="https://github.com/IagoaFr/iagoafr.github.io/tree/master/contoso" target="_blank" rel="noopener">Estudo no GitHub</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
 
 <section class="sobre" id="sobre">
   <div class="wrap">
@@ -487,6 +399,90 @@ footer a{text-decoration:none}
       </div>
 
       <div class="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="projetos" id="projetos">
+  <div class="wrap">
+    <h2 class="title">Meus Projetos</h2>
+    <p class="subtitle">Entregas reais e projetos abertos</p>
+    <h3 class="psub">Projetos corporativos</h3>
+    <p class="pnote">Entregas reais na TCS para a Vale. Os dados dos clientes são confidenciais: aqui mostro a arquitetura, o processo e o impacto.</p>
+    <div class="pgrid">
+      <article class="pc rv">
+        <div class="thumb flow"><span class="tag">CORPORATIVO · EM ANDAMENTO</span>
+          <div class="gflow"><span>Excel no SharePoint<small>dados</small></span><em>→</em><span>Power Query · DAX<small>modelo</small></span><em>→</em><span>Power BI Service<small>entrega</small></span><span class="pa">Power Apps<small>coleta · em evolução</small></span><em class="up">↑</em></div>
+        </div>
+        <div class="body">
+          <h3>Gestão de projeto sem controle → dashboard no ar em 2 meses</h3>
+          <div class="impact">Entrega: dashboard em uso, atualizado sozinho, em 2 meses</div>
+          <p>O projeto GMO não tinha nenhum controle estruturado. Criei do zero o Dashboard 360 e o painel de gestão contratual: protótipo com dados fictícios validado com a gestão e depois os dados reais, atualizando sozinhos a partir do SharePoint. O app em Power Apps segue em evolução.</p>
+          <div class="stack">Power Query · DAX · SharePoint · Power BI Service · Power Apps</div>
+          <div class="acts"><button class="btn" data-open="m-gmo">Ver mais</button></div>
+        </div>
+      </article>
+
+      <article class="pc rv">
+        <div class="thumb flow"><span class="tag">CORPORATIVO · VALE</span>
+          <span>ServiceNow<small>export no SharePoint</small></span><em>+</em><span>SQL Server<small>view</small></span><em>→</em><span>Power BI<small>atualiza sozinho</small></span>
+        </div>
+        <div class="body">
+          <h3>Gestão das salas de videoconferência, sempre atualizada</h3>
+          <div class="impact">Entrega: página de chamados criada do zero e fim da montagem manual</div>
+          <p>Na Equipe Workplace, mantive o relatório executivo das salas de videoconferência da Vale, atendendo Vale e HP. Criei do zero a página de chamados em andamento e automatizei a atualização com SharePoint e uma view no SQL Server.</p>
+          <div class="stack">Power BI · SharePoint · SQL Server · ServiceNow</div>
+          <div class="acts"><button class="btn" data-open="m-auto">Ver mais</button></div>
+        </div>
+      </article>
+
+      <article class="pc rv wide">
+        <div class="thumb flow"><span class="tag">CORPORATIVO · ARQUITETURA</span>
+          <span>TAC<small>visão</small></span><em>→</em><span>HLD<small>componentes</small></span><em>→</em><span>LLD<small>detalhe</small></span><em>→</em><span>POC<small>validação</small></span>
+        </div>
+        <div class="body">
+          <h3>Padronização técnica entre negócio, infra e desenvolvimento</h3>
+          <div class="impact">Entrega: documentação padronizada (TAC, HLD, LLD, POC)</div>
+          <p>Como Arquiteto de Soluções, fui o primeiro participante do programa Descobrindo Talentos, com rodízio pelas 4 áreas de arquitetura, e evoluí em Infraestrutura, com documentação técnica e factsheets no LeanIX. Hoje aplico a mesma disciplina nos dados.</p>
+          <div class="stack">LeanIX · Requisitos · Padronização</div>
+          <div class="acts"><button class="btn" data-open="m-arq">Ver mais</button></div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="psub">Projetos públicos e estudos</h3>
+    <p class="pnote">Cases abertos, com modelo, consultas e análises completas para você explorar.</p>
+    <div class="pgrid">
+      <article class="pc rv">
+        <div class="thumb" style="background-image:url(img/dashboard-vendas.jpg)"><span class="tag">PÚBLICO · POWER BI</span></div>
+        <div class="body">
+          <h3>Vendas e devoluções de um varejo global</h3>
+          <div class="impact">Entrega: 3 recomendações de ação tiradas dos dados</div>
+          <p>Faturamento de US$ 5,98 mi em 2021 (+174%), com 61% vindo da América do Norte. As devoluções custam 2,84% do faturamento, e a marca Vaio tem quase 4 vezes a taxa média.</p>
+          <div class="stack">DAX · Power Query · Modelo estrela · Inteligência de tempo</div>
+          <div class="acts">
+            <button class="btn" data-open="m-pbi">Ver relatório</button>
+            <a class="btn-out dark" href="https://github.com/IagoaFr/dashboard-vendas-powerbi" target="_blank" rel="noopener">Estudo no GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc rv">
+        <div class="thumb cthumb"><span class="tag">PÚBLICO · SQL SERVER + POWER BI</span>
+          <div class="ckpis"><div><small>Faturamento</small><b>R$ 24 bi</b></div><div><small>Margem</small><b>56,8%</b></div><div><small>Devolução</small><b>0,93%</b></div><div><small>Lojas</small><b>306</b></div></div>
+          <div class="cbars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:68%"></i><i style="height:92%"></i><i style="height:74%"></i><i style="height:60%"></i></div>
+        </div>
+        <div class="body">
+          <h3>Vendas Contoso: do SQL Server ao Power BI</h3>
+          <div class="impact">Entrega: relatório em R$ com base de lojas corrigida</div>
+          <p>Escrevi as views no SQL Server, montei o modelo estrela e converti os valores de US$ para R$ pela cotação PTAX de cada mês. Achei vendas sem loja (US$ 273 mi) causadas por um filtro de lojas ativas e corrigi a dimensão.</p>
+          <div class="stack">SQL Server · Views · DAX · Modelo estrela · Azure Maps</div>
+          <div class="acts">
+            <button class="btn" data-open="m-contoso">Ver relatório</button>
+            <a class="btn-out dark" href="https://github.com/IagoaFr/iagoafr.github.io/tree/master/contoso" target="_blank" rel="noopener">Estudo no GitHub</a>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
