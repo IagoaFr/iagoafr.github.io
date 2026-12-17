@@ -176,6 +176,8 @@ footer a{text-decoration:none}
 .fstatus{font-size:.86rem;min-height:1em}
 .fstatus.ok{color:#059669;font-weight:600}.fstatus.err{color:#dc2626}
 .btn:disabled{opacity:.6;cursor:wait}
+.msform{width:100%;height:620px;border:0;border-radius:14px;background:#fff;display:block}
+.fnote{font-size:.8rem;color:#64748b;margin-top:10px}.fnote a{color:#4f46e5}
 .rv{opacity:0;transform:translateY(18px);transition:.7s ease}
 .rv.in{opacity:1;transform:none}
 
@@ -462,14 +464,8 @@ footer a{text-decoration:none}
       </div>
       <div class="cbox light">
         <h3><span class="underline">Fale Comigo</span></h3>
-        <form id="form">
-          <input name="nome" placeholder="Nome" required>
-          <input name="email" type="email" placeholder="E-mail" required>
-          <input name="tel" placeholder="Telefone">
-          <textarea name="msg" rows="3" placeholder="Digite sua mensagem..." required></textarea>
-          <button class="btn" type="submit">Enviar</button>
-          <p class="fstatus" id="fstatus" role="status"></p>
-        </form>
+        <iframe class="msform" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAYAALX07y9UQk0xSE1QVFRDUDFTM1I5QThYVjJXNFRTVi4u&embed=true" title="Formulário de contato" loading="lazy" allowfullscreen></iframe>
+        <p class="fnote">Não carregou? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAYAALX07y9UQk0xSE1QVFRDUDFTM1I5QThYVjJXNFRTVi4u" target="_blank" rel="noopener">Abra o formulário em outra aba</a> ou escreva para <a href="mailto:iago_tony@hotmail.com">iago_tony@hotmail.com</a>.</p>
       </div>
     </div>
   </div>
@@ -561,22 +557,6 @@ document.querySelectorAll('.modal').forEach(m=>{
   m.onclick=e=>{if(e.target===m||e.target.classList.contains('x')) m.classList.remove('on')};
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))});
-// Formulário: envia a mensagem direto para o e-mail do Iago (FormSubmit)
-document.getElementById('form').onsubmit=async e=>{
-  e.preventDefault(); const f=e.target, st=document.getElementById('fstatus'), bt=f.querySelector('button');
-  bt.disabled=true; bt.textContent='Enviando...'; st.className='fstatus'; st.textContent='';
-  if(!/github\.io$/.test(location.hostname)){ st.className='fstatus err'; st.innerHTML='Esta é só a prévia do site. O formulário funciona no endereço publicado: <a href="https://iagoafr.github.io/#contato" target="_blank" rel="noopener">iagoafr.github.io</a>.'; bt.disabled=false; bt.textContent='Enviar'; return; }
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/iago_tony@hotmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({Nome:f.nome.value,email:f.email.value,Telefone:f.tel.value||'-',Mensagem:f.msg.value,_subject:'Contato pelo portfólio: '+f.nome.value,_template:'table',_captcha:'false'})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok || String(j.success)!=='true') throw 0;
-    st.className='fstatus ok'; st.textContent='Mensagem enviada! Vou responder no seu e-mail em breve.'; f.reset();
-  }catch(_){
-    st.className='fstatus err'; st.innerHTML='Não consegui enviar agora. Escreva para <a href="mailto:iago_tony@hotmail.com">iago_tony@hotmail.com</a>.';
-  }
-  bt.disabled=false; bt.textContent='Enviar';
-};
 // Revelar ao rolar
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
