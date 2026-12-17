@@ -56,7 +56,7 @@
   a.kpi{display:block;transition:.2s}
   a.kpi:hover{border-color:var(--acc);transform:translateY(-2px)}
   .kpi-link{display:block;margin-top:8px;color:var(--acc);font-size:.8rem;font-weight:600}
-  @media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi{padding:16px}.kpi b{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}}
 
   section{padding:80px 0;border-top:1px solid var(--line)}
   .sec-h{margin-bottom:40px}
@@ -217,7 +217,7 @@
     <div class="kpis">
       <div class="kpi"><b>4+ anos</b><small>na TCS, em projetos de grande escala para a Vale</small></div>
       <div class="kpi"><b>2 meses</b><small>para criar do zero a solução de dados do projeto GMO</small></div>
-      <div class="kpi"><b>0</b><small>planilhas manuais na coleta depois da automação em Python</small></div>
+      <div class="kpi"><b>Automática</b><small>coleta de dados de SQL e ServiceNow com Python, antes feita à mão a cada 3 dias</small></div>
       <div class="kpi"><b>330+ h</b><small>de formação em Power BI, Python, SQL e Excel em 2026</small></div>
     </div>
   </div>
