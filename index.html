@@ -165,6 +165,14 @@ footer a{text-decoration:none}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .shots img{border-radius:4px;border:1px solid var(--line)}
 
+.mtag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.05em;color:#6366f1;background:#eef0ff;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.mbox h4{font-size:.95rem;margin:18px 0 4px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.ba div{border-radius:14px;padding:14px 16px;font-size:.88rem;line-height:1.45}
+.ba b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.ba .b0{background:#fff1f1;color:#7f1d1d}.ba .b0 b{color:#dc2626}
+.ba .b1{background:#ecfdf5;color:#064e3b}.ba .b1 b{color:#059669}
+@media (max-width:560px){.ba{grid-template-columns:1fr}}
 .rv{opacity:0;transform:translateY(18px);transition:.7s ease}
 .rv.in{opacity:1;transform:none}
 
@@ -415,8 +423,8 @@ footer a{text-decoration:none}
           <span>ServiceNow<small>export no SharePoint</small></span><em>+</em><span>SQL Server<small>view</small></span><em>→</em><span>Power BI<small>atualiza sozinho</small></span>
         </div>
         <div class="body">
-          <h3>Painéis da liderança atualizando sozinhos</h3>
-          <p>Na Equipe Workplace, liguei o Power BI direto ao SharePoint, onde ficavam os dados do ServiceNow, e criei uma view no SQL Server para o dashboard. Acabou a montagem manual a cada atualização.</p>
+          <h3>Painéis da liderança sempre atualizados</h3>
+          <p>Na Equipe Workplace, liguei o Power BI direto ao SharePoint, onde chegavam os dados do ServiceNow, e criei uma view no SQL Server para o dashboard. Acabou a montagem manual, e segui com manutenção e melhorias até o fim do projeto.</p>
           <div class="stack">Power BI · SharePoint · SQL Server · ServiceNow</div>
           <div class="acts"><button class="btn" data-open="m-auto">Ver mais</button></div>
         </div>
@@ -490,13 +498,21 @@ footer a{text-decoration:none}
 </div></div>
 
 <div class="modal" id="m-auto"><div class="mbox"><button class="x" aria-label="Fechar">×</button>
-  <h3>Painéis da liderança atualizando sozinhos</h3>
-  <p>Na Equipe Workplace (cliente Vale), cuidei dos painéis executivos e da manutenção deles até o encerramento do projeto.</p>
+  <span class="mtag">Power BI · SQL Server · SharePoint · Vale</span>
+  <h3>Painéis da liderança sempre atualizados</h3>
+  <p>A liderança da Equipe Workplace (cliente Vale) acompanhava a operação por painéis em Power BI. Assumi esses painéis e cuidei deles do começo ao encerramento do projeto.</p>
+  <div class="ba">
+    <div class="b0"><b>Antes</b>Exportar os dados do ServiceNow, montar a base à mão e só então atualizar o painel</div>
+    <div class="b1"><b>Depois</b>O arquivo chega no SharePoint e o Power BI atualiza sozinho</div>
+  </div>
+  <h4>O que eu fiz</h4>
   <ul>
-    <li>A equipe exportava os dados do ServiceNow para o SharePoint. Liguei o Power BI direto nessas pastas, e a atualização deixou de depender de montagem manual.</li>
-    <li>Escrevi consultas SQL e criei uma view no SQL Server com as colunas necessárias, importada no dashboard.</li>
-    <li>Resultado: o Power BI passou a atualizar automaticamente.</li>
+    <li><b>Conexão direta com o SharePoint:</b> liguei o Power BI às pastas onde a equipe salvava os dados do ServiceNow. Cada arquivo novo entra no modelo sem montagem manual.</li>
+    <li><b>View no SQL Server:</b> escrevi as consultas e criei uma view só com as colunas que o painel usa, importada direto no dashboard. A consulta fica organizada no banco e pode ser reaproveitada.</li>
+    <li><b>Manutenção e melhoria contínua:</b> corrigi, ajustei e evoluí os painéis conforme as necessidades da liderança, até o fim do projeto.</li>
   </ul>
+  <h4>Resultado</h4>
+  <p>Painéis que se atualizam sozinhos, menos trabalho manual a cada atualização e a liderança olhando sempre para dados em dia.</p>
 </div></div>
 
 <div class="modal" id="m-arq"><div class="mbox"><button class="x" aria-label="Fechar">×</button>
