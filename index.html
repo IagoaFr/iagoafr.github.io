@@ -53,6 +53,9 @@
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
   .kpi b{display:block;font-size:2rem;font-weight:800;color:var(--acc);letter-spacing:-.02em}
   .kpi small{color:var(--mut);font-size:.88rem}
+  a.kpi{display:block;transition:.2s}
+  a.kpi:hover{border-color:var(--acc);transform:translateY(-2px)}
+  .kpi-link{display:block;margin-top:8px;color:var(--acc);font-size:.8rem;font-weight:600}
   @media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
 
   section{padding:80px 0;border-top:1px solid var(--line)}
@@ -214,7 +217,7 @@
     <div class="kpis">
       <div class="kpi"><b>4+ anos</b><small>na TCS, em projetos de grande escala para a Vale</small></div>
       <div class="kpi"><b>2 meses</b><small>para criar do zero a solução de dados do projeto GMO</small></div>
-      <div class="kpi"><b>0</b><small>planilhas manuais na coleta depois da automação em Python</small></div>
+      <a class="kpi" href="https://github.com/IagoaFr/analise-vendas-python" target="_blank" rel="noopener"><b>0</b><small>planilhas manuais na coleta depois da automação em Python</small><span class="kpi-link">Ver exemplo no GitHub ↗</span></a>
       <div class="kpi"><b>330+ h</b><small>de formação em Power BI, Python, SQL e Excel em 2026</small></div>
     </div>
   </div>
@@ -322,7 +325,7 @@
 
     <h3 class="sub">Outros projetos</h3>
     <div class="grid3">
-      <div class="mini"><span class="kind">Python · SQL · ETL</span><h4>Pipeline de análise de vendas</h4><p>ETL em Python que limpa e valida uma base com duplicatas, nulos e datas despadronizadas, carrega um modelo estrela em SQLite e responde perguntas de negócio com SQL (CTEs e window functions).</p><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">SQL</span><span class="chip">Star schema</span></div><a class="more" href="https://github.com/IagoaFr/analise-vendas-python" target="_blank" rel="noopener">Ver código ↗</a></div>
+      <div class="mini"><span class="kind">Python · SQL · ETL</span><h4>Pipeline de análise de vendas</h4><p>Automação em Python que consolida 8 planilhas Excel (56 mil vendas), anonimiza os clientes, valida a qualidade e carrega um modelo estrela em SQLite. Análises em SQL com CTEs e window functions. São os dados do Dashboard de Vendas.</p><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">SQL</span><span class="chip">Star schema</span></div><a class="more" href="https://github.com/IagoaFr/analise-vendas-python" target="_blank" rel="noopener">Ver código ↗</a></div>
       <div class="mini"><span class="kind">Power BI · Financeiro</span><h4>Gestão contratual e faturamento</h4><p>Painel que acompanha consumo do contrato, oportunidades, riscos e horas, com regras de negócio definidas e validadas junto à gestão.</p><div class="chips"><span class="chip">DAX</span><span class="chip">SharePoint</span><span class="chip">Regras de negócio</span></div></div>
       <div class="mini"><span class="kind">Power BI · Executivo</span><h4>Painéis da liderança Workplace</h4><p>Dashboards integrados a SQL e ServiceNow, usados pela liderança na tomada de decisão estratégica, com navegação e arquitetura visual redesenhadas para leitura rápida dos indicadores críticos.</p><div class="chips"><span class="chip">SQL</span><span class="chip">ServiceNow</span><span class="chip">Data storytelling</span></div></div>
       <div class="mini"><span class="kind">Power Apps · Coleta</span><h4>App de registro para gestores</h4><p>Aplicativo em Power Apps que grava direto em listas do SharePoint e alimenta o Power BI, acabando com a digitação manual em planilhas.</p><div class="chips"><span class="chip">Power Apps</span><span class="chip">SharePoint</span><span class="chip">Power Automate</span></div></div>
