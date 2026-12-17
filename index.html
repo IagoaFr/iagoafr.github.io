@@ -178,7 +178,7 @@ footer a{text-decoration:none}
 .mbox .x{position:absolute;right:12px;top:10px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted)}
 .mbox h3{font-weight:800;letter-spacing:-.02em;font-size:1.5rem;margin-bottom:8px;padding-right:30px}
 .mbox p,.mbox li{font-size:.92rem;color:#333d49}
-.mbox ul{padding-left:20px;display:grid;gap:6px;margin:12px 0}
+.mbox ul,.mbox ol{padding-left:20px;display:grid;gap:6px;margin:12px 0}
 .mbox .frame{position:relative;padding-top:59%;background:#eef1f4}
 .mbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
@@ -555,14 +555,26 @@ footer a{text-decoration:none}
 <div class="modal" id="m-contoso"><div class="mbox wide"><button class="x" aria-label="Fechar">×</button>
   <div class="frame"><iframe data-src="https://app.powerbi.com/view?r=eyJrIjoiNTIxMmQ5MDEtM2MzNC00NGEzLWFlYzgtMTE2NTllOTRkMTY5IiwidCI6IjJjY2NjNTE4LWUxNjUtNDE0NC1hYWQ0LTRlNWMxZjYwMjJlMiJ9" title="Dashboard Vendas Contoso em Power BI" allowfullscreen></iframe></div>
   <h3 style="margin-top:18px">Vendas Contoso: do SQL Server ao Power BI</h3>
+  <p>Fiz o caminho todo, do banco até o relatório publicado, para responder: como as vendas evoluíram, quanto as devoluções e os descontos custam e como as lojas e as regiões performam.</p>
+  <h4 style="margin:16px 0 6px">Como eu fiz, passo a passo</h4>
+  <ol>
+    <li><b>Base no SQL Server:</b> explorei o ContosoRetailDW no SSMS e criei views (vendas, lojas, produtos, canal e cotações) só com as colunas que o relatório usa. Na de lojas, usei LEFT JOIN com a geografia para nenhuma loja sumir.</li>
+    <li><b>Power Query:</b> conectei em modo Importação, carreguei as views e ajustei os tipos.</li>
+    <li><b>Modelo estrela:</b> fato de vendas ligada a lojas, produtos, canal e calendário, com relacionamentos 1 para muitos e uma tabela só de medidas, organizada em pastas.</li>
+    <li><b>DAX:</b> escrevi 18 medidas pela visualização TMDL e conferi na consulta DAX: faturamento, lucro, margem, devoluções, descontos, ano anterior, crescimento e acumulado no ano.</li>
+    <li><b>Dólar para real:</b> a base está em US$ e não tem o real. Converti cada mês pela PTAX média do Banco Central, com SUMX mês a mês, porque um total multiplicado por uma cotação só sairia errado. Validei a cotação implícita: 1,93 (2007), 1,84 (2008) e 1,98 (2009), iguais às do BC.</li>
+    <li><b>Qualidade de dados:</b> apareceu um "(Em branco)" de US$ 273 mi nos gráficos por país. Conferi a view no SQL (306 lojas, certa) e achei no Power Query uma etapa que filtrava só lojas ativas. As 12 fechadas saíam da dimensão e as vendas delas ficavam sem loja. Removi a etapa, deixei o status como filtro do relatório e validei: 306 lojas, nenhum valor em branco.</li>
+    <li><b>Design:</b> tema JSON próprio (vinho e terracota), imagem de fundo, navegador de páginas e filtro de ano. Na página de regiões usei o Azure Maps.</li>
+    <li><b>Publicação:</b> publiquei no meu workspace pessoal, gerei o link com Publicar na Web e incorporei aqui.</li>
+  </ol>
+  <h4 style="margin:16px 0 6px">O que os dados mostram</h4>
   <ul>
-    <li><b>SQL Server:</b> views próprias (vendas, lojas, produtos, canal e cotações) com só as colunas que o relatório usa.</li>
-    <li><b>Modelo:</b> estrela com tabela calendário e medidas organizadas por pastas, incluindo ano anterior, crescimento e acumulado no ano.</li>
-    <li><b>Dólar para real:</b> a base está em US$ e não tem cotação do real. Converti mês a mês pela PTAX média do Banco Central e validei: 1,93 (2007), 1,84 (2008) e 1,98 (2009).</li>
-    <li><b>Qualidade de dados:</b> um filtro de lojas ativas no Power Query tirava 12 lojas fechadas da dimensão, e US$ 273 mi em vendas ficavam sem loja. Mantive todas as lojas e deixei o status como filtro do relatório.</li>
-    <li><b>Relatório:</b> visão geral, produtos e devoluções, lojas e regiões com mapa, menu de navegação e tema próprio.</li>
+    <li>Faturamento de <b>R$ 24 bi</b> e margem de <b>56,8%</b> em 2007–2009.</li>
+    <li>A América do Norte traz cerca de <b>R$ 14 bi</b>, quase 6 de cada 10 reais.</li>
+    <li>A China tem o maior faturamento por loja (<b>R$ 354 mi</b>), mais que o dobro de Alemanha e França.</li>
+    <li>Devolução baixa (<b>0,93%</b>) e em queda de um ano para o outro.</li>
   </ul>
-  <p style="font-size:.8rem;color:#5b6573">Base pública ContosoRetailDW (Microsoft), período 2007–2009.</p>
+  <p style="font-size:.8rem;color:#5b6573">Base pública ContosoRetailDW (Microsoft), período 2007–2009. Detalhes e código no <a href="https://github.com/IagoaFr/iagoafr.github.io/tree/master/contoso" target="_blank" rel="noopener">GitHub</a>.</p>
 </div></div>
 
 <div class="modal" id="m-gmo"><div class="mbox"><button class="x" aria-label="Fechar">×</button>
