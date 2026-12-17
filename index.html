@@ -464,8 +464,15 @@ footer a{text-decoration:none}
       </div>
       <div class="cbox light">
         <h3><span class="underline">Fale Comigo</span></h3>
-        <iframe class="msform" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAYAALX07y9UQk0xSE1QVFRDUDFTM1I5QThYVjJXNFRTVi4u&embed=true" title="Formulário de contato" loading="lazy" allowfullscreen></iframe>
-        <p class="fnote">Não carregou? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAYAALX07y9UQk0xSE1QVFRDUDFTM1I5QThYVjJXNFRTVi4u" target="_blank" rel="noopener">Abra o formulário em outra aba</a> ou escreva para <a href="mailto:iago_tony@hotmail.com">iago_tony@hotmail.com</a>.</p>
+        <form id="form">
+          <input name="nome" placeholder="Nome" required>
+          <input name="email" type="email" placeholder="E-mail" required>
+          <input name="tel" placeholder="Telefone (opcional)">
+          <textarea name="msg" rows="3" placeholder="Digite sua mensagem..." required></textarea>
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+          <button class="btn" type="submit">Enviar</button>
+          <p class="fstatus" id="fstatus" role="status"></p>
+        </form>
       </div>
     </div>
   </div>
@@ -557,6 +564,25 @@ document.querySelectorAll('.modal').forEach(m=>{
   m.onclick=e=>{if(e.target===m||e.target.classList.contains('x')) m.classList.remove('on')};
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))});
+// Formulário: envia a mensagem para o e-mail do Iago (Web3Forms)
+const W3F_KEY='240a82c2-291d-4fff-b5fb-1639fbd3e041';
+document.getElementById('form').onsubmit=async e=>{
+  e.preventDefault(); const f=e.target, st=document.getElementById('fstatus'), bt=f.querySelector('button');
+  st.className='fstatus'; st.textContent='';
+  if(!/github\.io$/.test(location.hostname)){ st.className='fstatus err'; st.innerHTML='Esta é só a prévia do site. O formulário funciona no endereço publicado: <a href="https://iagoafr.github.io/#contato" target="_blank" rel="noopener">iagoafr.github.io</a>.'; return; }
+  bt.disabled=true; bt.textContent='Enviando...';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:W3F_KEY,subject:'Contato pelo portfólio: '+f.nome.value,from_name:'Portfólio Iago França',
+        Nome:f.nome.value,email:f.email.value,Telefone:f.tel.value||'-',Mensagem:f.msg.value,botcheck:f.botcheck.checked})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok || !j.success) throw 0;
+    st.className='fstatus ok'; st.textContent='Mensagem enviada! Vou responder no seu e-mail em breve.'; f.reset();
+  }catch(_){
+    st.className='fstatus err'; st.innerHTML='Não consegui enviar agora. Escreva para <a href="mailto:iago_tony@hotmail.com">iago_tony@hotmail.com</a>.';
+  }
+  bt.disabled=false; bt.textContent='Enviar';
+};
 // Revelar ao rolar
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
