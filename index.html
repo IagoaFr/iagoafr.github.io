@@ -121,7 +121,7 @@ h2.title{font-family:var(--serif);font-weight:800;letter-spacing:-.02em;font-siz
 .psub::before{content:"";width:28px;height:4px;border-radius:4px;background:var(--grad)}
 .pnote{color:#5b6573;font-size:.9rem;margin:0 0 18px}
 @media(min-width:901px){.pc.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-self:stretch}.pc.wide .thumb{height:100%;min-height:260px}}
-.pc.soon{border:2px dashed #c7d2e3;box-shadow:none;background:transparent}
+.pc.soon .impact{background:#eef2ff;color:#4338ca}
 .soonbox{background:linear-gradient(135deg,#0f1b2d,#1e2a5a);display:flex;align-items:center;justify-content:center;min-height:190px}
 .soonicons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .soonicons span{color:#e6f6fb;border:1px solid rgba(34,211,238,.5);padding:8px 14px;border-radius:10px;font-weight:700;font-size:.85rem}
@@ -490,13 +490,17 @@ footer a{text-decoration:none}
       </article>
 
       <article class="pc rv soon">
-        <div class="thumb soonbox"><span class="tag">EM BREVE</span>
+        <div class="thumb soonbox"><span class="tag">EM BREVE · GITHUB</span>
           <div class="soonicons"><span>SQL</span><span>Python</span><span>Power BI</span></div>
         </div>
         <div class="body">
           <h3>Próximos projetos públicos</h3>
-          <p>Novos estudos com SQL Server, Python e Power BI, com código e modelo abertos no GitHub.</p>
-          <div class="acts"><a class="btn-out dark" href="https://github.com/IagoaFr" target="_blank" rel="noopener">Ver GitHub ↗</a></div>
+          <div class="impact">Em construção: análise de varejo com SQL Server e Power BI</div>
+          <p>Novos estudos com consultas e views em SQL Server, análises em Python e dashboards em Power BI, com código e modelo abertos para você explorar.</p>
+          <div class="stack">SQL Server · Views · Python · Power BI</div>
+          <div class="acts">
+            <a class="btn" href="https://github.com/IagoaFr" target="_blank" rel="noopener">Ver GitHub ↗</a>
+          </div>
         </div>
       </article>
     </div>
