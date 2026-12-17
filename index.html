@@ -171,6 +171,14 @@ footer .btn-out{margin-bottom:18px}
 footer a{text-decoration:none}
 
 
+/* Botões do topo */
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn.grad{background:var(--grad);color:#0b1424;font-weight:700}
+.btn.ghost{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.pc.destaque{outline:2px solid #c2775e;outline-offset:-2px}
+.pc .novo{position:absolute;right:14px;top:14px;background:#c2775e;color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+
 /* Listras: azul, branco, azul, branco */
 .projetos{background:radial-gradient(circle at 85% 0%,rgba(129,140,248,.2),transparent 45%),radial-gradient(circle at 10% 100%,rgba(34,211,238,.14),transparent 45%),var(--navy);color:#fff}
 .projetos h2.title,.projetos .psub{color:#fff}
@@ -262,6 +270,10 @@ footer a{text-decoration:none}
       <div class="hi">OLÁ! EU SOU</div>
       <h1>Iago <span>França</span></h1>
       <p>Analista de Dados e BI. Do levantamento com o negócio ao dashboard publicado com governança, com Power BI e Power Platform.</p>
+      <div class="hero-cta">
+        <a class="btn grad" href="#projetos">Ver meus projetos</a>
+        <button class="btn ghost" data-open="m-contoso">▶ Dashboard ao vivo</button>
+      </div>
     </div>
   </div>
   <aside class="hero-side">
@@ -482,8 +494,8 @@ footer a{text-decoration:none}
         </div>
       </article>
 
-      <article class="pc rv">
-        <div class="thumb cthumb"><span class="tag">PÚBLICO · SQL SERVER + POWER BI</span>
+      <article class="pc destaque rv">
+        <div class="thumb cthumb"><span class="novo">NOVO · INTERATIVO</span><span class="tag">PÚBLICO · SQL SERVER + POWER BI</span>
           <div class="ckpis"><div><small>Faturamento</small><b>R$ 24 bi</b></div><div><small>Margem</small><b>56,8%</b></div><div><small>Devolução</small><b>0,93%</b></div><div><small>Lojas</small><b>306</b></div></div>
           <div class="cbars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:68%"></i><i style="height:92%"></i><i style="height:74%"></i><i style="height:60%"></i></div>
         </div>
