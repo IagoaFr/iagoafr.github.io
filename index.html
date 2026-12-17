@@ -49,14 +49,14 @@
   .btn.sec:hover{border-color:var(--mut)}
 
   /* kpis */
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
   .kpi b{display:block;font-size:2rem;font-weight:800;color:var(--acc);letter-spacing:-.02em}
   .kpi small{color:var(--mut);font-size:.88rem}
   a.kpi{display:block;transition:.2s}
   a.kpi:hover{border-color:var(--acc);transform:translateY(-2px)}
   .kpi-link{display:block;margin-top:8px;color:var(--acc);font-size:.8rem;font-weight:600}
-  @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi{padding:16px}.kpi b{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}}
+  @media(max-width:760px){.kpis{grid-template-columns:minmax(0,1fr);gap:12px}.kpi{padding:16px}.kpi b{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}}
 
   section{padding:80px 0;border-top:1px solid var(--line)}
   .sec-h{margin-bottom:40px}
@@ -217,7 +217,6 @@
     <div class="kpis">
       <div class="kpi"><b>4+ anos</b><small>na TCS, em projetos de grande escala para a Vale</small></div>
       <div class="kpi"><b>2 meses</b><small>para criar do zero a solução de dados do projeto GMO</small></div>
-      <div class="kpi"><b>Python</b><small>para automatizar a coleta de dados que era feita à mão a cada 3&nbsp;dias</small></div>
       <div class="kpi"><b>330+ h</b><small>de formação em Power BI, Python, SQL e Excel em 2026</small></div>
     </div>
   </div>
@@ -304,7 +303,7 @@
     <article class="proj">
       <div class="media">
         <div class="flow">
-          <div class="step"><div class="n" style="color:#ff7b7b;background:rgba(255,123,123,.12)">✕</div><div><b>Antes</b><small>Extração manual de SQL e ServiceNow a cada 3 dias, planilhas preenchidas à mão quebrando os dashboards</small></div></div>
+          <div class="step"><div class="n" style="color:#ff7b7b;background:rgba(255,123,123,.12)">✕</div><div><b>Antes</b><small>Extração manual de SQL e ServiceNow, planilhas preenchidas à mão quebrando os dashboards</small></div></div>
           <div class="arrow">▼</div>
           <div class="step"><div class="n">✓</div><div><b>Depois</b><small>Script Python extrai tudo de uma vez, valida antes da ingestão e o Power BI atualiza sozinho</small></div></div>
         </div>
@@ -401,7 +400,7 @@
           <b>Equipe Workplace <span class="mono">fev 2025 — mai 2026</span></b>
           <ul>
             <li>Painéis executivos em Power BI integrados ao SQL e ao ServiceNow, usados pela liderança em decisões estratégicas</li>
-            <li>Automação com Python da coleta de dados (SQL e ServiceNow) que era manual a cada 3 dias: extração de uma vez e atualização automática, sem erros</li>
+            <li>Automação com Python da coleta de dados (SQL e ServiceNow) que era manual: extração de uma vez e atualização automática, sem erros</li>
             <li>Fim do preenchimento manual de planilhas, uma causa recorrente de falhas nos relatórios</li>
             <li>Remodelagem dos dados, eliminando redundâncias e corrigindo relacionamentos</li>
             <li>Validações e regras de consistência antes da ingestão, aumentando a confiabilidade dos KPIs</li>
