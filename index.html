@@ -174,6 +174,9 @@
   a.cc:hover{border-color:var(--acc);transform:translateY(-2px)}
   .cc b{font-size:.95rem;overflow-wrap:anywhere}
 
+  .gov{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(242,200,17,.07);border:1px solid rgba(242,200,17,.3);border-radius:10px;padding:12px 14px}
+  .gov b{width:100%;font-size:.85rem;color:var(--acc)}
+  .gov span{font-size:.82rem;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
   .contact{text-align:center}
   .contact p{color:var(--mut);max-width:560px;margin:14px auto 30px}
   .contact .cta{justify-content:center}
@@ -259,6 +262,7 @@
           <li>Matriz por continente com drill-down de faturamento, lucro e vendas</li>
           <li>Navegação por botões, página de capa e identidade visual própria</li>
         </ul>
+        <p style="margin-top:14px"><b style="color:var(--txt)">Desafio técnico:</b> comparar cada mês com o mesmo período do ano anterior e manter os KPIs corretos ao trocar o ano no filtro, o que exige uma tabela calendário bem relacionada e medidas de inteligência de tempo em DAX.</p>
         <div class="chips"><span class="chip">DAX</span><span class="chip">Time Intelligence</span><span class="chip">Power Query</span><span class="chip">Modelagem estrela</span><span class="chip">UX de dashboards</span></div>
         <div class="links"><a href="https://app.powerbi.com/view?r=eyJrIjoiYTM4NjI2MGMtYzNhYy00ODZhLWE1NmEtODhjOWI2MzU3Y2UxIiwidCI6IjJjY2NjNTE4LWUxNjUtNDE0NC1hYWQ0LTRlNWMxZjYwMjJlMiJ9" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></div>
       </div>
@@ -287,6 +291,7 @@
           <li>Entrega por fases: protótipo com dados fictícios, homologação (Fase 1 em nov/2026) e migração para dados reais</li>
           <li>Próximas fases: alertas com Power Automate, modelo multi-contrato em star schema e capacity planning no Teams</li>
         </ul>
+        <div class="gov"><b>Governança no Power BI Service</b><span>Controle de acesso</span><span>Rótulo de confidencialidade</span><span>Atualização agendada</span><span>Regras validadas com a gestão</span></div>
         <div class="chips"><span class="chip">Power Apps</span><span class="chip">SharePoint</span><span class="chip">Power Query</span><span class="chip">DAX</span><span class="chip">Power BI Service</span><span class="chip">Governança</span></div>
         <p style="font-size:.84rem;margin-top:14px">Os dados são do cliente e confidenciais, por isso aqui está a arquitetura, não os números.</p>
       </div>
@@ -322,7 +327,7 @@
       <div class="mini"><span class="kind">Power Apps · Coleta</span><h4>App de registro para gestores</h4><p>Aplicativo em Power Apps que grava direto em listas do SharePoint e alimenta o Power BI, acabando com a digitação manual em planilhas.</p><div class="chips"><span class="chip">Power Apps</span><span class="chip">SharePoint</span><span class="chip">Power Automate</span></div></div>
       <div class="mini"><span class="kind">Modelagem · Qualidade</span><h4>Reestruturação do modelo de dados</h4><p>Remodelagem que eliminou redundâncias e corrigiu relacionamentos, mais validações antes da ingestão. Os dashboards ficaram mais estáveis e os KPIs mais confiáveis.</p><div class="chips"><span class="chip">Star schema</span><span class="chip">Power Query</span><span class="chip">Data quality</span></div></div>
       <div class="mini"><span class="kind">Java · Base de programação</span><h4>Sistema de xadrez</h4><p>Jogo de xadrez em console com orientação a objetos, regras de movimento e tratamento de exceções. Base de lógica que hoje uso em Python e DAX.</p><a class="more" href="https://github.com/IagoaFr/chess-system-java" target="_blank" rel="noopener">Ver código ↗</a></div>
-      <div class="mini"><span class="kind">Java · Banco de dados</span><h4>DAO com JDBC</h4><p>Acesso a banco relacional com o padrão DAO e JDBC: CRUD, consultas SQL e separação entre regra de negócio e persistência.</p><a class="more" href="https://github.com/IagoaFr/demo-dao-jdbc" target="_blank" rel="noopener">Ver código ↗</a></div>
+      <div class="mini"><span class="kind">Java · Banco de dados</span><h4>DAO com JDBC</h4><p>CRUD de vendedores e departamentos com o padrão DAO e JDBC: consultas SQL parametrizadas, tratamento de exceções de banco e separação entre regra de negócio e persistência.</p><a class="more" href="https://github.com/IagoaFr/demo-dao-jdbc" target="_blank" rel="noopener">Ver código ↗</a></div>
     </div>
   </div>
 </section>
@@ -360,7 +365,7 @@
   <div class="wrap">
     <div class="sec-h"><span class="mono">// stack</span><h2>Habilidades técnicas</h2></div>
     <div class="skills">
-      <div class="sk"><h4><span>▲</span>BI &amp; Visualização</h4><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Modelagem de dados</span><span class="chip">Power BI Service</span><span class="chip">Storytelling com dados</span><span class="chip">Excel avançado</span><span class="chip">Tabela dinâmica</span><span class="chip">Solver</span></div></div>
+      <div class="sk"><h4><span>▲</span>BI &amp; Visualização</h4><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Modelagem de dados</span><span class="chip">Power BI Service</span><span class="chip">Governança e controle de acesso</span><span class="chip">Rótulos de confidencialidade</span><span class="chip">Storytelling com dados</span><span class="chip">Excel avançado</span><span class="chip">Tabela dinâmica</span><span class="chip">Solver</span></div></div>
       <div class="sk"><h4><span>▲</span>Dados &amp; Automação</h4><div class="chips"><span class="chip">Python</span><span class="chip">ETL</span><span class="chip">Pandas</span><span class="chip">Selenium</span><span class="chip">APIs / JSON</span><span class="chip">Regex</span><span class="chip">SQL Oracle</span><span class="chip">MySQL</span><span class="chip">Power Automate</span></div></div>
       <div class="sk"><h4><span>▲</span>Plataformas</h4><div class="chips"><span class="chip">Power Apps</span><span class="chip">SharePoint</span><span class="chip">ServiceNow</span><span class="chip">Azure (AZ-900)</span></div><p class="note">Noções: Databricks, Google Cloud, Java / Spring Boot</p></div>
       <div class="sk"><h4><span>▲</span>Arquitetura &amp; Documentação</h4><div class="chips"><span class="chip">TAC</span><span class="chip">HLD</span><span class="chip">LLD</span><span class="chip">POC</span><span class="chip">Guidelines</span><span class="chip">Factsheets</span><span class="chip">LeanIX</span></div></div>
@@ -387,7 +392,6 @@
             <li>Dashboard 360 (Geral, P&amp;D, Comunicação, Treinamento, Prontidão, Adoção e Impactos) no Power BI Service, com controle de acesso, rótulo de confidencialidade e atualização agendada</li>
             <li>Dashboard de gestão contratual e faturamento: consumo do contrato, oportunidades, riscos e horas</li>
             <li>Condução por fases: protótipo com dados fictícios, homologação (Fase 1 em nov/2026) e migração para dados reais</li>
-            <li>IA generativa (Claude e Copilot) no apoio a DAX, Power Query e documentação, mantendo os dados do cliente protegidos</li>
           </ul>
         </div>
         <div class="proj-in">
