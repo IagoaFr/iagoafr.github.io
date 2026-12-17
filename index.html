@@ -122,6 +122,11 @@ h2.title{font-family:var(--serif);font-weight:800;letter-spacing:-.02em;font-siz
 .pnote{color:#5b6573;font-size:.9rem;margin:0 0 18px}
 @media(min-width:901px){.pc.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-self:stretch}.pc.wide .thumb{height:100%;min-height:260px}}
 .pc.soon .impact{background:#eef2ff;color:#4338ca}
+.pc .thumb.cthumb{background:linear-gradient(120deg,#2A0016,#3A001E 45%,#8E2430);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:46px 18px 16px;min-height:190px}
+.ckpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ckpis div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 8px;color:#fff}
+.ckpis small{display:block;font-size:.62rem;opacity:.8}.ckpis b{font-size:.92rem}
+.cbars{display:flex;align-items:flex-end;gap:6px;height:44px}.cbars i{flex:1;background:linear-gradient(#E3A58F,#C2775E);border-radius:4px 4px 0 0}
 .soonbox{background:linear-gradient(135deg,#0f1b2d,#1e2a5a);display:flex;align-items:center;justify-content:center;min-height:190px}
 .soonicons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .soonicons span{color:#e6f6fb;border:1px solid rgba(34,211,238,.5);padding:8px 14px;border-radius:10px;font-weight:700;font-size:.85rem}
@@ -489,17 +494,19 @@ footer a{text-decoration:none}
         </div>
       </article>
 
-      <article class="pc rv soon">
-        <div class="thumb soonbox"><span class="tag">EM BREVE · GITHUB</span>
-          <div class="soonicons"><span>SQL</span><span>Python</span><span>Power BI</span></div>
+      <article class="pc rv">
+        <div class="thumb cthumb"><span class="tag">PÚBLICO · SQL SERVER + POWER BI</span>
+          <div class="ckpis"><div><small>Faturamento</small><b>R$ 24 bi</b></div><div><small>Margem</small><b>56,8%</b></div><div><small>Devolução</small><b>0,93%</b></div><div><small>Lojas</small><b>306</b></div></div>
+          <div class="cbars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:68%"></i><i style="height:92%"></i><i style="height:74%"></i><i style="height:60%"></i></div>
         </div>
         <div class="body">
-          <h3>Próximos projetos públicos</h3>
-          <div class="impact">Em construção: análise de varejo com SQL Server e Power BI</div>
-          <p>Novos estudos com consultas e views em SQL Server, análises em Python e dashboards em Power BI, com código e modelo abertos para você explorar.</p>
-          <div class="stack">SQL Server · Views · Python · Power BI</div>
+          <h3>Vendas Contoso: do SQL Server ao Power BI</h3>
+          <div class="impact">Entrega: relatório em R$ com base de lojas corrigida</div>
+          <p>Escrevi as views no SQL Server, montei o modelo estrela e converti os valores de US$ para R$ pela cotação PTAX de cada mês. Achei vendas sem loja (US$ 273 mi) causadas por um filtro de lojas ativas e corrigi a dimensão.</p>
+          <div class="stack">SQL Server · Views · DAX · Modelo estrela · Azure Maps</div>
           <div class="acts">
-            <a class="btn" href="https://github.com/IagoaFr" target="_blank" rel="noopener">Ver GitHub ↗</a>
+            <button class="btn" data-open="m-contoso">Ver relatório</button>
+            <a class="btn-out dark" href="https://github.com/IagoaFr/iagoafr.github.io/tree/master/contoso" target="_blank" rel="noopener">Estudo no GitHub</a>
           </div>
         </div>
       </article>
@@ -543,6 +550,19 @@ footer a{text-decoration:none}
 <div class="modal" id="m-pbi"><div class="mbox wide"><button class="x" aria-label="Fechar">×</button>
   <div class="frame"><iframe data-src="https://app.powerbi.com/view?r=eyJrIjoiYTM4NjI2MGMtYzNhYy00ODZhLWE1NmEtODhjOWI2MzU3Y2UxIiwidCI6IjJjY2NjNTE4LWUxNjUtNDE0NC1hYWQ0LTRlNWMxZjYwMjJlMiJ9" title="Dashboard de Vendas em Power BI" allowfullscreen></iframe></div>
   <div class="shots"><img src="img/02-geral.jpg" alt="Página Geral"><img src="img/03-analise.jpg" alt="Página Análise"><img src="img/04-devolucoes.jpg" alt="Página Devoluções"></div>
+</div></div>
+
+<div class="modal" id="m-contoso"><div class="mbox wide"><button class="x" aria-label="Fechar">×</button>
+  <div class="frame"><iframe data-src="https://app.powerbi.com/view?r=eyJrIjoiNTIxMmQ5MDEtM2MzNC00NGEzLWFlYzgtMTE2NTllOTRkMTY5IiwidCI6IjJjY2NjNTE4LWUxNjUtNDE0NC1hYWQ0LTRlNWMxZjYwMjJlMiJ9" title="Dashboard Vendas Contoso em Power BI" allowfullscreen></iframe></div>
+  <h3 style="margin-top:18px">Vendas Contoso: do SQL Server ao Power BI</h3>
+  <ul>
+    <li><b>SQL Server:</b> views próprias (vendas, lojas, produtos, canal e cotações) com só as colunas que o relatório usa.</li>
+    <li><b>Modelo:</b> estrela com tabela calendário e medidas organizadas por pastas, incluindo ano anterior, crescimento e acumulado no ano.</li>
+    <li><b>Dólar para real:</b> a base está em US$ e não tem cotação do real. Converti mês a mês pela PTAX média do Banco Central e validei: 1,93 (2007), 1,84 (2008) e 1,98 (2009).</li>
+    <li><b>Qualidade de dados:</b> um filtro de lojas ativas no Power Query tirava 12 lojas fechadas da dimensão, e US$ 273 mi em vendas ficavam sem loja. Mantive todas as lojas e deixei o status como filtro do relatório.</li>
+    <li><b>Relatório:</b> visão geral, produtos e devoluções, lojas e regiões com mapa, menu de navegação e tema próprio.</li>
+  </ul>
+  <p style="font-size:.8rem;color:#5b6573">Base pública ContosoRetailDW (Microsoft), período 2007–2009.</p>
 </div></div>
 
 <div class="modal" id="m-gmo"><div class="mbox"><button class="x" aria-label="Fechar">×</button>

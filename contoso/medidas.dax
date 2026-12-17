@@ -1,0 +1,74 @@
+// Medidas DAX do dashboard Vendas Contoso (tabela _Medidas)
+// Valores convertidos de US$ para R$ pela cotação média mensal PTAX (Banco Central)
+
+// Pasta: Câmbio  |  Formato: 0.0000
+Cotação USD/BRL =
+SWITCH ( MAX ( dCalendario[Ano] ) * 100 + MAX ( dCalendario[Mês Nº] ), 200701, 2.1377, 200702, 2.0954, 200703, 2.0879, 200704, 2.0312, 200705, 1.9808, 200706, 1.9311, 200707, 1.882, 200708, 1.9652, 200709, 1.8988, 200710, 1.8002, 200711, 1.7691, 200712, 1.7852, 200801, 1.7735, 200802, 1.7269, 200803, 1.7068, 200804, 1.6881, 200805, 1.6597, 200806, 1.6181, 200807, 1.5906, 200808, 1.6115, 200809, 1.7988, 200810, 2.1721, 200811, 2.2655, 200812, 2.3936, 200901, 2.3066, 200902, 2.3119, 200903, 2.313, 200904, 2.2051, 200905, 2.0601, 200906, 1.9568, 200907, 1.932, 200908, 1.8444, 200909, 1.819, 200910, 1.7376, 200911, 1.7254, 200912, 1.7495 )
+
+// Pasta: Câmbio  |  Formato: \$#,0
+Faturamento US$ =
+SUM ( vwSales[SalesAmount] )
+
+// Pasta: Base  |  Formato: \R\$ #,0
+Faturamento =
+SUMX ( SUMMARIZE ( vwSales, dCalendario[Ano], dCalendario[Mês Nº] ), CALCULATE ( SUM ( vwSales[SalesAmount] ) ) * [Cotação USD/BRL] )
+
+// Pasta: Base  |  Formato: \R\$ #,0
+Custo =
+SUMX ( SUMMARIZE ( vwSales, dCalendario[Ano], dCalendario[Mês Nº] ), CALCULATE ( SUM ( vwSales[TotalCost] ) ) * [Cotação USD/BRL] )
+
+// Pasta: Base  |  Formato: \R\$ #,0
+Lucro =
+[Faturamento] - [Custo]
+
+// Pasta: Base  |  Formato: 0.0%
+Margem % =
+DIVIDE ( [Lucro], [Faturamento] )
+
+// Pasta: Base  |  Formato: #,0
+Qtd Vendida =
+SUM ( vwSales[SalesQuantity] )
+
+// Pasta: Base  |  Formato: \R\$ #,0.00
+Preço Médio =
+DIVIDE ( [Faturamento], [Qtd Vendida] )
+
+// Pasta: Devoluções e descontos  |  Formato: #,0
+Qtd Devolvida =
+SUM ( vwSales[ReturnQuantity] )
+
+// Pasta: Devoluções e descontos  |  Formato: \R\$ #,0
+Valor Devolvido =
+SUMX ( SUMMARIZE ( vwSales, dCalendario[Ano], dCalendario[Mês Nº] ), CALCULATE ( SUM ( vwSales[ReturnAmount] ) ) * [Cotação USD/BRL] )
+
+// Pasta: Devoluções e descontos  |  Formato: 0.00%
+% Devolução =
+DIVIDE ( [Qtd Devolvida], [Qtd Vendida] )
+
+// Pasta: Devoluções e descontos  |  Formato: \R\$ #,0
+Desconto Total =
+SUMX ( SUMMARIZE ( vwSales, dCalendario[Ano], dCalendario[Mês Nº] ), CALCULATE ( SUM ( vwSales[DiscountAmount] ) ) * [Cotação USD/BRL] )
+
+// Pasta: Devoluções e descontos  |  Formato: 0.0%
+% Desconto =
+DIVIDE ( [Desconto Total], [Faturamento] + [Desconto Total] )
+
+// Pasta: Tempo  |  Formato: \R\$ #,0
+Faturamento Ano Anterior =
+CALCULATE ( [Faturamento], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+
+// Pasta: Tempo  |  Formato: +0.0%;-0.0%;0.0%
+Crescimento % =
+DIVIDE ( [Faturamento] - [Faturamento Ano Anterior], [Faturamento Ano Anterior] )
+
+// Pasta: Tempo  |  Formato: \R\$ #,0
+Faturamento Acumulado no Ano =
+TOTALYTD ( [Faturamento], dCalendario[Data] )
+
+// Pasta: Lojas  |  Formato: #,0
+Lojas com Venda =
+DISTINCTCOUNT ( vwSales[StoreKey] )
+
+// Pasta: Lojas  |  Formato: \R\$ #,0
+Faturamento por Loja =
+DIVIDE ( [Faturamento], [Lojas com Venda] )
