@@ -565,6 +565,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 document.getElementById('form').onsubmit=async e=>{
   e.preventDefault(); const f=e.target, st=document.getElementById('fstatus'), bt=f.querySelector('button');
   bt.disabled=true; bt.textContent='Enviando...'; st.className='fstatus'; st.textContent='';
+  if(!/github\.io$/.test(location.hostname)){ st.className='fstatus err'; st.innerHTML='Esta é só a prévia do site. O formulário funciona no endereço publicado: <a href="https://iagoafr.github.io/#contato" target="_blank" rel="noopener">iagoafr.github.io</a>.'; bt.disabled=false; bt.textContent='Enviar'; return; }
   try{
     const r=await fetch('https://formsubmit.co/ajax/iago_tony@hotmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({Nome:f.nome.value,email:f.email.value,Telefone:f.tel.value||'-',Mensagem:f.msg.value,_subject:'Contato pelo portfólio: '+f.nome.value,_template:'table',_captcha:'false'})});
