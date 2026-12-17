@@ -99,7 +99,7 @@ Nos gráficos por país e continente apareceu um **"(Em branco)"** de cerca de *
 - **Páginas:**
   - **Visão geral:** cartões de faturamento, lucro, margem e quantidade; tendência mensal; faturamento por canal, país e categoria.
   - **Produtos e devoluções:** valor e % de devolução, descontos; por mês, canal, marca e categoria.
-  - **Lojas e regiões:** faturamento x ano anterior, por continente, faturamento por loja e **mapa**. O mapa clássico estava desativado no meu ambiente, então usei o **Azure Maps**.
+  - **Lojas e regiões:** faturamento x ano anterior, por continente, faturamento por loja e **ranking de faturamento por país**. Comecei com um mapa (Azure Maps), mas ele não carregava bem no link público do Publicar na Web, então troquei por um gráfico de barras, que é mais fácil de comparar e funciona em qualquer navegador.
 - Cada página tem a fonte dos dados no rodapé e deixa claro que os valores estão em R$.
 
 ### 7. Publiquei
@@ -117,7 +117,7 @@ Publiquei no **meu workspace pessoal** do Power BI Service, numa conta separada 
 - Uma página de **clientes e produtos** com curva ABC.
 
 ## Ferramentas
-SQL Server (SSMS, views) · Power BI Desktop (Power Query, modelagem estrela, DAX, TMDL, consulta DAX, Azure Maps) · Power BI Service (Publicar na Web) · IA generativa como copiloto na formatação e na documentação.
+SQL Server (SSMS, views) · Power BI Desktop (Power Query, modelagem estrela, DAX, TMDL, consulta DAX) · Power BI Service (Publicar na Web) · IA generativa como copiloto na formatação e na documentação.
 
 ---
 **Iago França** · Analista de Dados & BI · [iagoafr.github.io](https://iagoafr.github.io)

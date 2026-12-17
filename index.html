@@ -503,7 +503,7 @@ footer a{text-decoration:none}
           <h3>Vendas Contoso: do SQL Server ao Power BI</h3>
           <div class="impact">Entrega: relatório em R$ com base de lojas corrigida</div>
           <p>Escrevi as views no SQL Server, montei o modelo estrela e converti os valores de US$ para R$ pela cotação PTAX de cada mês. Achei vendas sem loja (US$ 273 mi) causadas por um filtro de lojas ativas e corrigi a dimensão.</p>
-          <div class="stack">SQL Server · Views · DAX · Modelo estrela · Azure Maps</div>
+          <div class="stack">SQL Server · Views · DAX · Modelo estrela · Publicar na Web</div>
           <div class="acts">
             <button class="btn" data-open="m-contoso">Ver relatório</button>
             <a class="btn-out dark" href="https://github.com/IagoaFr/iagoafr.github.io/tree/master/contoso" target="_blank" rel="noopener">Estudo no GitHub</a>
@@ -587,7 +587,7 @@ footer a{text-decoration:none}
     <li><b>DAX:</b> escrevi 18 medidas pela visualização TMDL e conferi na consulta DAX: faturamento, lucro, margem, devoluções, descontos, ano anterior, crescimento e acumulado no ano.</li>
     <li><b>Dólar para real:</b> a base está em US$ e não tem o real. Converti cada mês pela PTAX média do Banco Central, com SUMX mês a mês, porque um total multiplicado por uma cotação só sairia errado. Validei a cotação implícita: 1,93 (2007), 1,84 (2008) e 1,98 (2009), iguais às do BC.</li>
     <li><b>Qualidade de dados:</b> apareceu um "(Em branco)" de US$ 273 mi nos gráficos por país. Conferi a view no SQL (306 lojas, certa) e achei no Power Query uma etapa que filtrava só lojas ativas. As 12 fechadas saíam da dimensão e as vendas delas ficavam sem loja. Removi a etapa, deixei o status como filtro do relatório e validei: 306 lojas, nenhum valor em branco.</li>
-    <li><b>Design:</b> tema JSON próprio (vinho e terracota), imagem de fundo, navegador de páginas e filtro de ano. Na página de regiões usei o Azure Maps.</li>
+    <li><b>Design:</b> tema JSON próprio (vinho e terracota), imagem de fundo, navegador de páginas e filtro de ano. Na página de regiões troquei o mapa por um ranking de faturamento por país, que carrega melhor no link público.</li>
     <li><b>Publicação:</b> publiquei no meu workspace pessoal, gerei o link com Publicar na Web e incorporei aqui.</li>
   </ol>
   <h4 style="margin:16px 0 6px">O que os dados mostram</h4>
