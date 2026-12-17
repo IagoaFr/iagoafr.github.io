@@ -178,6 +178,12 @@ footer a{text-decoration:none}
 .btn:disabled{opacity:.6;cursor:wait}
 .msform{width:100%;height:620px;border:0;border-radius:14px;background:#fff;display:block}
 .fnote{font-size:.8rem;color:#64748b;margin-top:10px}.fnote a{color:#4f46e5}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;background:var(--navy);border-radius:16px;padding:18px}
+.quick div{color:#cbd5e1;font-size:.82rem;line-height:1.45}
+.quick b{display:block;color:#67e8f9;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.impact{display:inline-block;align-self:flex-start;font-size:.78rem;font-weight:700;color:#047857;background:#ecfdf5;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+@media (max-width:900px){.quick{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.quick{grid-template-columns:1fr}}
 .rv{opacity:0;transform:translateY(18px);transition:.7s ease}
 .rv.in{opacity:1;transform:none}
 
@@ -224,7 +230,7 @@ footer a{text-decoration:none}
     <div class="hero-txt">
       <div class="hi">OLÁ! EU SOU</div>
       <h1>Iago <span>França</span></h1>
-      <p>Analista de Dados e BI. Construo soluções ponta a ponta com Power BI e Power Platform, da coleta aos dashboards executivos.</p>
+      <p>Analista de Dados e BI. Do levantamento com o negócio ao dashboard publicado com governança, com Power BI e Power Platform.</p>
     </div>
   </div>
   <aside class="hero-side">
@@ -260,13 +266,20 @@ footer a{text-decoration:none}
 
       <div class="slide on">
         <h2>Sobre Mim</h2>
-        <p class="lead">Sou Analista de Dados e BI especializado em soluções ponta a ponta com Microsoft Power Platform: Power BI (DAX, Power Query, modelagem e Power BI Service), Power Apps, Power Automate e SharePoint, além de consultas e views em SQL Server. Também estudo Python para análise de dados.</p>
-        <p class="lead">Estou há mais de 4 anos na Tata Consultancy Services, em projetos de grande escala para a Vale. A passagem por Arquitetura de Soluções me deu uma visão de documentação, padronização e governança que aplico em tudo o que construo.</p>
+        <p class="lead">Sou Analista de Dados e BI especializado em soluções ponta a ponta com Microsoft Power Platform: Power BI (DAX, Power Query, modelagem e Power BI Service), Power Apps, Power Automate e SharePoint, além de consultas e views em SQL Server.</p>
+        <p class="lead">Conduzo a entrega inteira: levanto os requisitos com a gestão, prototipo, modelo os dados, automatizo a atualização para acabar com o trabalho manual e publico com controle de acesso.</p>
+        <p class="lead">Estou há mais de 4 anos na Tata Consultancy Services, em projetos de grande escala para a Vale. Antes de me consolidar em Dados e BI, passei pelo programa de trainee em Arquitetura de Soluções, com rodízio por 4 áreas (Indústria, Aplicação, Infraestrutura e Dados). Isso me deu visão de como os sistemas conversam, além de documentação e governança, que aplico em cada solução de dados.</p>
         <div class="facts">
           <div class="fact"><b>4+ anos</b><span>na TCS, atendendo a Vale</span></div>
           <div class="fact"><b>2 meses</b><span>para criar do zero a 1ª versão da solução do GMO</span></div>
           <div class="fact"><b>330+ h</b><span>de cursos de Power BI, Python, SQL e Excel em 2026</span></div>
-          <div class="fact"><b>4 times</b><span>de arquitetura no trainee, aprovado em todos</span></div>
+          <div class="fact"><b>4 áreas</b><span>no rodízio do trainee de Arquitetura, aprovado em todas</span></div>
+        </div>
+        <div class="quick">
+          <div><b>Foco atual</b><span>Dados e BI: Power BI e Power Platform</span></div>
+          <div><b>Stack principal</b><span>Power BI (DAX, Power Query/M), SharePoint, Power Apps, Power Automate, SQL Server</span></div>
+          <div><b>Modelo de trabalho</b><span>Remoto ou híbrido · São Bernardo do Campo, SP</span></div>
+          <div><b>Busco</b><span>Analista de Dados / BI Pleno ou Sênior</span></div>
         </div>
       </div>
 
@@ -402,6 +415,7 @@ footer a{text-decoration:none}
         <div class="thumb" style="background-image:url(img/dashboard-vendas.jpg)"><span class="tag">POWER BI · PÚBLICO</span></div>
         <div class="body">
           <h3>Vendas e devoluções de um varejo global</h3>
+          <div class="impact">Entrega: 3 recomendações de ação tiradas dos dados</div>
           <p>Faturamento de US$ 5,98 mi em 2021 (+174%), com 61% vindo da América do Norte. As devoluções custam 2,84% do faturamento, e a marca Vaio tem quase 4 vezes a taxa média.</p>
           <div class="stack">DAX · Power Query · Modelo estrela · Inteligência de tempo</div>
           <div class="acts">
@@ -417,6 +431,7 @@ footer a{text-decoration:none}
         </div>
         <div class="body">
           <h3>Gestão de projeto sem controle → dashboard no ar em 2 meses</h3>
+          <div class="impact">Entrega: dashboard em uso, atualizado sozinho, em 2 meses</div>
           <p>O projeto GMO não tinha nenhum controle estruturado. Criei do zero o Dashboard 360 e o painel de gestão contratual: protótipo com dados fictícios validado com a gestão e depois os dados reais, atualizando sozinhos a partir do SharePoint. O app em Power Apps segue em evolução.</p>
           <div class="stack">Power Query · DAX · SharePoint · Power BI Service · Power Apps</div>
           <div class="acts"><button class="btn" data-open="m-gmo">Ver mais</button></div>
@@ -429,6 +444,7 @@ footer a{text-decoration:none}
         </div>
         <div class="body">
           <h3>Painéis da liderança sempre atualizados</h3>
+          <div class="impact">Entrega: fim da montagem manual a cada atualização</div>
           <p>Na Equipe Workplace, liguei o Power BI direto ao SharePoint, onde chegavam os dados do ServiceNow, e criei uma view no SQL Server para o dashboard. Acabou a montagem manual, e segui com manutenção e melhorias até o fim do projeto.</p>
           <div class="stack">Power BI · SharePoint · SQL Server · ServiceNow</div>
           <div class="acts"><button class="btn" data-open="m-auto">Ver mais</button></div>
@@ -441,6 +457,7 @@ footer a{text-decoration:none}
         </div>
         <div class="body">
           <h3>Padronização técnica entre negócio, infra e desenvolvimento</h3>
+          <div class="impact">Entrega: documentação padronizada (TAC, HLD, LLD, POC)</div>
           <p>Como Arquiteto de Soluções, passei por 4 times e evoluí na área de Infraestrutura, com documentação técnica e factsheets no LeanIX. Hoje aplico a mesma disciplina nos dados.</p>
           <div class="stack">LeanIX · Requisitos · Padronização</div>
           <div class="acts"><button class="btn" data-open="m-arq">Ver mais</button></div>
@@ -500,6 +517,7 @@ footer a{text-decoration:none}
     <li><b>Gestão contratual:</b> consumo do contrato, faturamento, oportunidades, riscos e horas.</li>
     <li><b>Governança:</b> controle de acesso, rótulo de confidencialidade e atualização agendada no Power BI Service.</li>
     <li><b>Power Apps:</b> app concluído e em melhoria contínua. A ideia é levar toda a entrada de dados para o app.</li>
+    <li><b>Próximas fases já mapeadas:</b> notificações com Power Automate, modelo multi-contrato (star schema) e alertas de capacity planning no Teams.</li>
   </ul>
   <p style="font-size:.8rem;color:#5b6573">Os números pertencem ao cliente e são confidenciais.</p>
 </div></div>
